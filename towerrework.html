@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandstorm Tower</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- START: LEAVE TOWER BUTTON -->
+    <a href="index.html" class="leave-tower-button">Leave Tower</a>
+    <!-- END: LEAVE TOWER BUTTON -->
+
+    <!-- Resource Bar (Fixed) -->
+    <div class="resource-bar" id="resourceBar">
+        <div class="resource-item" data-resource="coins">
+            <div class="resource-icon">
+                <img src="images/resources/coins.png" alt="coins" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">🪵</span>
+            </div>
+            <div class="resource-amount" id="coins-amount">100</div>
+        </div>
+        <div class="resource-item" data-resource="crimson">
+            <div class="resource-icon">
+                <!-- START: HTML FIX -->
+                <img src="images/resources/crimsoniron.png" alt="crimson" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <!-- END: HTML FIX -->
+                <span class="fallback-icon" style="display: none;">🪨</span>
+            </div>
+            <div class="resource-amount" id="crimson-amount">75</div>
+        </div>
+        <div class="resource-item" data-resource="verisium">
+            <div class="resource-icon">
+                <img src="images/resources/veris.png" alt="verisium" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">⚙️</span>
+            </div>
+            <div class="resource-amount" id="verisium-amount">50</div>
+        </div>
+        <div class="resource-item" data-resource="petamber">
+            <div class="resource-icon">
+                <img src="images/resources/petrifiedamber.png" alt="petamber" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">💰</span>
+            </div>
+            <div class="resource-amount" id="petamber-amount">200</div>
+        </div>
+        <div class="resource-item" data-resource="richore">
+            <div class="resource-icon">
+                <img src="images/resources/stuff.png" alt="richore" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">🌾</span>
+            </div>
+            <div class="resource-amount" id="richore-amount">150</div>
+        </div>
+        <div class="resource-item" data-resource="starite">
+            <div class="resource-icon">
+                <img src="images/resources/special.png" alt="starite" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">💎</span>
+            </div>
+            <div class="resource-amount" id="starite-amount">25</div>
+        </div>
+        <!-- START: HTML FIX -->
+        <div class="resource-item" data-resource="sand">
+            <div class="resource-icon">
+                <img src="images/resources/sand.png" alt="Sand" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">⏳</span>
+            </div>
+            <div class="resource-amount" id="sand-amount">15350</div>
+        </div>
+        <!-- END: HTML FIX -->
+                <div class="resource-item" data-resource="workers">
+            <div class="resource-icon">
+                <img src="images/resources/workers.png" alt="Workers" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">�</span>
+            </div>
+            <div class="resource-amount" id="workers-amount">23</div>
+        </div>
+                <div class="resource-item" data-resource="housing">
+            <div class="resource-icon">
+                <img src="images/resources/housing.png" alt="Housing" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span class="fallback-icon" style="display: none;">🏠</span>
+            </div>
+            <div class="resource-amount" id="housing-amount">12/27</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Sandstorm Tower</h1>
+        
+        <!-- Terrain Module -->
+        <div class="module terrain-module">
+            <h2 class="module-title">Terrain Module</h2>
+            <div class="cards-container">
+                <!-- Card 1 -->
+                <div class="card-slot" data-index="1">
+                    <div class="card" id="card1">
+                        <div class="card-hover-trigger" data-card-id="1"></div>
+                        <div class="card-image" id="card1-image">
+                            <img id="card1-img" style="display: none;" alt="Card Image">
+                            <div id="card1-placeholder">🎴</div>
+                        </div>
+                        <div class="card-name" id="card1-name">Loading...</div>
+                        <!-- POPUP MOVED FROM HERE -->
+                    </div>
+                    <div class="info-box" id="info1"></div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-slot" data-index="2">
+                    <div class="card" id="card2">
+                        <div class="card-hover-trigger" data-card-id="2"></div>
+                        <div class="card-image" id="card2-image">
+                            <img id="card2-img" style="display: none;" alt="Card Image">
+                            <div id="card2-placeholder">🎴</div>
+                        </div>
+                        <div class="card-name" id="card2-name">Loading...</div>
+                        <!-- POPUP MOVED FROM HERE -->
+                    </div>
+                    <div class="info-box" id="info2"></div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-slot" data-index="3">
+                    <div class="card" id="card3">
+                        <div class="card-hover-trigger" data-card-id="3"></div>
+                        <div class="card-image" id="card3-image">
+                            <img id="card3-img" style="display: none;" alt="Card Image">
+                            <div id="card3-placeholder">🎴</div>
+                        </div>
+                        <div class="card-name" id="card3-name">Loading...</div>
+                        <!-- POPUP MOVED FROM HERE -->
+                    </div>
+                    <div class="info-box" id="info3"></div>
+                </div>
+            </div>
+
+            <button class="reroll-button" id="rerollBtn" onclick="CardRandomizer.rerollCards()">
+                1000 <img src="images/resources/sand.png" class="cost-icon">
+            </button>
+
+            <!-- Popups are correctly placed here -->
+            <div class="card-popup" id="popup1">
+                <div class="card-popup-header">
+                    <h3 class="card-popup-title" id="popup1-title">Card Details</h3>
+                    <button class="card-popup-close" onclick="TerrainPopup.hidePopup(1)">×</button>
+                </div>
+                <div class="card-popup-image" id="popup1-image"></div>
+            </div>
+            <div class="card-popup" id="popup2">
+                <div class="card-popup-header">
+                    <h3 class="card-popup-title" id="popup2-title">Card Details</h3>
+                    <button class="card-popup-close" onclick="TerrainPopup.hidePopup(2)">×</button>
+                </div>
+                <div class="card-popup-image" id="popup2-image"></div>
+            </div>
+            <div class="card-popup" id="popup3">
+                <div class="card-popup-header">
+                    <h3 class="card-popup-title" id="popup3-title">Card Details</h3>
+                    <button class="card-popup-close" onclick="TerrainPopup.hidePopup(3)">×</button>
+                </div>
+                <div class="card-popup-image" id="popup3-image"></div>
+            </div>
+            <!-- END: POPUPS MOVED HERE -->
+        </div>
+
+        <!-- START: MODIFIED SACRIFICE MODULE STRUCTURE -->
+        <div class="module sacrifice-module">
+            <h2 class="module-title">Sacrifice Module</h2>
+            
+            <div class="sacrifice-wrapper">
+                <!-- This container holds the central sacrifice box and the popout inventory -->
+                <div class="sacrifice-interactive-area">
+                    <div class="sacrifice-box" id="sacrificeBox">
+                        <div class="sacrifice-icon">🗿</div>
+                        <div class="sacrifice-text">Drop Item to Sacrifice</div>
+                        <!-- START: NEW COUNTER ELEMENT -->
+                        <div class="sacrifice-counter" id="sacrificeCounter"></div>
+                        <!-- END: NEW COUNTER ELEMENT -->
+                    </div>
+                    
+                    <!-- The inventory now lives here, positioned next to the box -->
+                    <div class="inventory-panel" id="inventoryPanel">
+                        <div class="inventory-header">
+                            <h3>Inventory</h3>
+                            <button class="close-inventory" id="closeInventory">×</button>
+                        </div>
+                        <div class="inventory-grid" id="inventoryGrid">
+                            <!-- Polyomino items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The button now controls the adjacent inventory panel -->
+                <button id="inventoryButton" class="inventory-button">
+                    Open Inventory
+                </button>
+            </div>
+
+            <!-- The effects list is now a separate, centered element below -->
+            <div class="effects-list" id="effectsList">
+                <h3>Active Effects:</h3>
+                <div class="effects-container" id="effectsContainer">
+                    <p class="no-effects">No effects yet...</p>
+                </div>
+            </div>
+            
+            <!-- Effect notification popup remains the same -->
+            <div class="effect-notification" id="effectNotification">
+                <div class="notification-content" id="notificationContent"></div>
+            </div>
+        </div>
+        <!-- END: MODIFIED SACRIFICE MODULE STRUCTURE -->
+
+        <!-- Building Module -->
+        <div class="module building-module">
+            <h2 class="module-title">Building Module</h2>
+            <div class="building-grid">
+                <div class="building-slot unlocked military-slot" data-slot="1" data-type="military">
+                    <div class="building-icon">
+                        <img src="images/buildings/milbuildingicon.png" alt="Military Building">
+                    </div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">1</div>
+                </div>
+                
+                <div class="building-slot unlocked economic-slot" data-slot="2" data-type="economic">
+                    <div class="building-icon">
+                        <img src="images/buildings/econbuildingicon.png" alt="Economic Building">
+                    </div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">2</div>
+                </div>
+                
+                <div class="building-slot locked utility-slot" data-slot="3" data-type="utility">
+                    <div class="building-icon">🔒</div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">3</div>
+                </div>
+                
+                <div class="building-slot locked military-slot" data-slot="4" data-type="military">
+                    <div class="building-icon">🔒</div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">4</div>
+                </div>
+                
+                <div class="building-slot locked economic-slot" data-slot="5" data-type="economic">
+                    <div class="building-icon">🔒</div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">5</div>
+                </div>
+                
+                <div class="building-slot locked utility-slot" data-slot="6" data-type="utility">
+                    <div class="building-icon">🔒</div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">6</div>
+                </div>
+                
+                <div class="building-slot locked military-slot" data-slot="7" data-type="military">
+                    <div class="building-icon">🔒</div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">7</div>
+                </div>
+                
+                <div class="building-slot locked economic-slot" data-slot="8" data-type="economic">
+                    <div class="building-icon">🔒</div>
+                    <div class="building-description-overlay"></div> <!-- Add this -->
+                    <div class="slot-number">8</div>
+                </div>
+            </div>
+            
+            <!-- Building Menu Panel -->
+            <div class="building-menu" id="buildingMenu">
+                <div class="building-menu-header">
+                    <h3 id="buildingMenuTitle">Select Building</h3>
+                    <button class="close-building-menu" id="closeBuildingMenu">×</button>
+                </div>
+                <div class="building-list" id="buildingList">
+                    <!-- Buildings will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Polyomino Tooltip -->
+    <div id="polyominoGlobalTooltip" class="polyomino-tooltip"></div>
+
+    <!-- Scripts -->
+    <!-- START: SCRIPT ORDER FIX -->
+    <script src="resource-manager.js"></script> <!-- Load this first! -->
+    <script src="card-data.js"></script>
+    <script src="card-randomizer.js"></script>
+    <script src="terrain-popup.js"></script>
+    <script src="polyomino-data.js"></script>
+    <script src="sacrifice-module.js"></script>
+    <script src="building-data.js"></script>
+    <script src="building-module.js"></script>
+    <!-- END: SCRIPT ORDER FIX -->
+     
+</body>
+</html>

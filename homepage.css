@@ -1,0 +1,289 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.homepage-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(2.5em, 6vw, 4em);
+    margin: 0;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.9);
+    color: #ffd700;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.homepage-map {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+.map-container:hover .homepage-map {
+    filter: brightness(1.1);
+}
+
+/* Hotspot Positioning */
+.hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+/* Position hotspot-1 (adjust these percentages based on your image) */
+.hotspot-1 {
+    /* --- START: MODIFIED POSITION --- */
+    top: 53%;
+    left: 51.3%;
+    /* --- END: MODIFIED POSITION --- */
+}
+
+/* Position hotspot-2 (adjust these percentages based on your image) */
+.hotspot-2 {
+    top: 22%;
+    left: 35.5%;
+}
+
+.hotspot-highlight {
+    width: 80px;
+    height: 145px;
+    background: rgba(255, 215, 0, 0.3);
+    border: 3px solid #ffd700;
+    border-radius: 10px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+
+.hotspot:hover .hotspot-highlight {
+    opacity: 1;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { 
+        box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(255, 215, 0, 0.2);
+    }
+    100% { 
+        box-shadow: 0 0 0 30px rgba(255, 215, 0, 0);
+    }
+}
+
+.hotspot-tooltip {
+    position: absolute;
+    bottom: -105px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    min-width: 240px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    z-index: 20;
+    text-align: center;
+}
+
+.hotspot:hover .hotspot-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+.hotspot-tooltip h3 {
+    margin: 0 0 8px 0;
+    color: #ffd700;
+    font-size: 1.2em;
+}
+
+.hotspot-tooltip p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+/* Click effect */
+.hotspot:active {
+    transform: scale(0.95);
+}
+
+.hotspot:active .hotspot-highlight {
+    background: rgba(255, 215, 0, 0.6);
+}
+
+/* --- START: NEW CLEARING HOTSPOT STYLES --- */
+.clearing-hotspot {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    /* --- START: MODIFIED STYLES --- */
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: none; /* Removed default shadow */
+    /* --- END: MODIFIED STYLES --- */
+}
+
+.clearing-hotspot:hover {
+    transform: scale(1.1);
+    /* --- START: MODIFIED STYLES --- */
+    background: transparent; /* Ensure background stays transparent */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6); /* Add a white glow on hover */
+    /* --- END: MODIFIED STYLES --- */
+}
+
+.clearing-icon {
+    font-size: 1.5em;
+    transition: opacity 0.3s ease;
+    opacity: 0; /* Make the icon invisible */
+}
+
+.clearing-image {
+    position: absolute;
+    width: 89px; /* Size of the revealed image */
+    height: 89px;
+    object-fit: contain; /* Changed from 'cover' to 'contain' */
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* State when revealed */
+.clearing-hotspot.revealed {
+    pointer-events: none; /* Make it unclickable after revealing */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.clearing-hotspot.revealed .clearing-icon {
+    opacity: 0;
+}
+
+.clearing-hotspot.revealed .clearing-image {
+    opacity: 1;
+}
+
+/* Precise positions for the new hotspots */
+#clearing-1 { top: 57.5%; left: 73.2%; }
+#clearing-2 { top: 50.4%; left: 76.3%; }
+#clearing-3 { top: 73.8%; left: 62%; }
+#clearing-4 { top: 64%; left: 66.8%; }
+
+/* --- END: NEW CLEARING HOTSPOT STYLES --- */
+
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    h1 {
+        font-size: clamp(1.8em, 8vw, 3em);
+        top: 10px;
+        padding: 8px 20px;
+    }
+    
+    .hotspot-tooltip {
+        min-width: 150px;
+        padding: 10px 15px;
+        font-size: 0.8em;
+        bottom: -60px;
+    }
+    
+    .hotspot-tooltip h3 {
+        font-size: 1em;
+    }
+    
+    /* Make hotspots slightly larger on mobile for easier touch */
+    .hotspot-1, .hotspot-2 {
+        min-width: 80px;
+        min-height: 80px;
+    }
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) and (min-width: 769px) {
+    h1 {
+        font-size: clamp(2em, 5vw, 3.5em);
+    }
+    
+    .hotspot-1, .hotspot-2 {
+        min-width: 70px;
+        min-height: 70px;
+    }
+}
+
+/* Loading animation */
+.homepage-map {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Ensure hotspots don't get cut off on smaller screens */
+@media (max-height: 600px) {
+    .hotspot-tooltip {
+        bottom: auto;
+        top: -80px;
+    }
+    
+    .hotspot:hover .hotspot-tooltip {
+        transform: translateX(-50%) translateY(10px);
+    }
+}
+
+/* High resolution displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .homepage-map {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}

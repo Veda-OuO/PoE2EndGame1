@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <title>Tower Rework - Homepage</title> -->
+    <!-- --- START: ADDED CSS --- -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- --- END: ADDED CSS --- -->
+    <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+    <!-- --- START: ADDED RESOURCE BAR HTML --- -->
+    <div class="resource-bar">
+        <div class="resource-item" data-resource="coins">
+            <div class="resource-icon"><img src="images/resources/coins.png" alt="coins"></div>
+            <div class="resource-amount" id="coins-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="crimson">
+            <div class="resource-icon"><img src="images/resources/crimsoniron.png" alt="crimson"></div>
+            <div class="resource-amount" id="crimson-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="verisium">
+            <div class="resource-icon"><img src="images/resources/veris.png" alt="verisium"></div>
+            <div class="resource-amount" id="verisium-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="petamber">
+            <div class="resource-icon"><img src="images/resources/petrifiedamber.png" alt="petamber"></div>
+            <div class="resource-amount" id="petamber-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="richore">
+            <div class="resource-icon"><img src="images/resources/stuff.png" alt="richore"></div>
+            <div class="resource-amount" id="richore-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="starite">
+            <div class="resource-icon"><img src="images/resources/special.png" alt="starite"></div>
+            <div class="resource-amount" id="starite-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="sand">
+            <div class="resource-icon"><img src="images/resources/sand.png" alt="sand"></div>
+            <div class="resource-amount" id="sand-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="workers">
+            <div class="resource-icon"><img src="images/resources/workers.png" alt="workers"></div>
+            <div class="resource-amount" id="workers-amount">0</div>
+        </div>
+        <div class="resource-item" data-resource="housing">
+            <div class="resource-icon"><img src="images/resources/housing.png" alt="housing"></div>
+            <div class="resource-amount" id="housing-amount">0</div>
+        </div>
+    </div>
+    <!-- --- END: ADDED RESOURCE BAR HTML --- -->
+
+    <div class="homepage-container">
+        <!-- <h1>Tower Rework</h1> -->
+        
+        <div class="map-container">
+            <img src="images/homepagemap1.jpg" alt="Homepage Map" class="homepage-map">
+            
+            <!-- Interactive Hotspots -->
+            <div class="hotspot hotspot-1" data-project="randomizer">
+                <div class="hotspot-highlight"></div>
+                <div class="hotspot-tooltip">
+                    <h3>Sandstorm Tower</h3>
+                    <p>Reroll costs are halved.</p>
+                </div>
+            </div>
+            <div class="hotspot hotspot-2" data-project="new-project">
+                <div class="hotspot-highlight"></div>
+                <div class="hotspot-tooltip">
+                    <h3>Fortified Tower</h3>
+                    <p>Military Buildings gain +50% production here.</p>
+                </div>
+            </div>
+            <!-- END: NEW HOTSPOT -->
+
+            <!-- START: NEW CLEARING HOTSPOTS -->
+            <div class="clearing-hotspot" id="clearing-1" data-cost="10">
+                <div class="clearing-icon">⛏️</div>
+                <img src="images/buildings/skippedmap.png" class="clearing-image" alt="Cleared Area">
+            </div>
+            <div class="clearing-hotspot" id="clearing-2" data-cost="10">
+                <div class="clearing-icon">⛏️</div>
+                <img src="images/buildings/skippedmap.png" class="clearing-image" alt="Cleared Area">
+            </div>
+            <div class="clearing-hotspot" id="clearing-3" data-cost="10">
+                <div class="clearing-icon">⛏️</div>
+                <img src="images/buildings/skippedmap.png" class="clearing-image" alt="Cleared Area">
+            </div>
+            <div class="clearing-hotspot" id="clearing-4" data-cost="10">
+                <div class="clearing-icon">⛏️</div>
+                <img src="images/buildings/skippedmap.png" class="clearing-image" alt="Cleared Area">
+            </div>
+            <div class="clearing-hotspot" id="clearing-5" data-cost="10">
+                <div class="clearing-icon">⛏️</div>
+                <img src="images/buildings/skippedmap.png" class="clearing-image" alt="Cleared Area">
+            </div>
+            <!-- END: NEW CLEARING HOTSPOTS -->
+        </div>
+    </div>
+
+    <!-- --- START: ADDED JAVASCRIPT --- -->
+    <script src="resource-manager.js"></script>
+    <!-- --- END: ADDED JAVASCRIPT --- -->
+    <script src="homepage.js"></script>
+</body>
+</html>
